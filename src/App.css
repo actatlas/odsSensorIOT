@@ -1,0 +1,287 @@
+/* Global Styles - Enhanced Professional Company Theme */
+:root {
+  --primary-color: #1e3a8a;
+  --primary-light: #3b82f6;
+  --secondary-color: #0891b2;
+  --success-color: #059669;
+  --success-light: #10b981;
+  --danger-color: #dc2626;
+  --danger-light: #ef4444;
+  --warning-color: #f59e0b;
+  --warning-light: #fbbf24;
+  --background-light: #f1f5f9;
+  --background-white: #ffffff;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+  color: var(--text-dark);
+}
+
+/* Status Section */
+.status-section {
+  margin: 30px auto;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  max-width: 800px;
+}
+
+.status-section:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.status-section p {
+  margin: 12px 0;
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-section strong {
+  color: var(--text-light);
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.status-section span {
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success-light);
+}
+
+.status-section span.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-light);
+}
+
+/* Control Section */
+.control-section {
+  margin: 40px auto;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 800px;
+}
+
+.control-section .button {
+  padding: 16px 40px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button shine effect */
+.control-section .button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.control-section .button:hover::before {
+  left: 100%;
+}
+
+/* ON Button */
+.button-on {
+  background: linear-gradient(135deg, var(--success-light), var(--success-color));
+  color: white;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.button-on:hover:not(:disabled) {
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.45);
+  transform: translateY(-3px);
+}
+
+.button-on:disabled {
+  background: linear-gradient(135deg, #86efac, #86efac);
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* OFF Button */
+.button-off {
+  background: linear-gradient(135deg, var(--danger-light), var(--danger-color));
+  color: white;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+}
+
+.button-off:hover:not(:disabled) {
+  box-shadow: 0 10px 30px rgba(239, 68, 68, 0.45);
+  transform: translateY(-3px);
+}
+
+.button-off:disabled {
+  background: linear-gradient(135deg, #fca5a5, #fca5a5);
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Back Button */
+.button {
+  padding: 12px 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: white;
+  box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3);
+}
+
+.button:hover {
+  box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+  margin-top: 50px;
+  font-size: 0.8em;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--primary-light);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .status-section {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .control-section {
+    margin: 30px 20px;
+    gap: 15px;
+  }
+
+  .control-section .button {
+    padding: 14px 30px;
+    min-width: 120px;
+  }
+
+  .footer {
+    margin: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .control-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-section .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .status-section p {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .status-section strong {
+    min-width: auto;
+  }
+}
+

@@ -1,0 +1,324 @@
+/* Sidebar - Enhanced Professional Theme with Glassmorphism */
+.sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f1f5f9;
+  padding: 24px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative gradient orbs */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(8, 145, 178, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(30, 58, 138, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sidebar-header {
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-subtitle {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.8);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-subtitle::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulse-live 2s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+/* Sidebar Sensors */
+.sidebar-sensors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.sensor-item {
+  width: 100%;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9em;
+  text-align: left;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.sensor-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: #64748b;
+  transition: all 0.3s ease;
+}
+
+.sensor-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(4px);
+}
+
+.sensor-item:active {
+  transform: translateX(2px);
+}
+
+/* Temperature Item */
+.temperature-item::before {
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+}
+
+.temperature-item:hover::before {
+  width: 6px;
+}
+
+.temperature-item .sensor-icon {
+  color: #60a5fa;
+}
+
+/* Humidity Item */
+.humidity-item::before {
+  background: linear-gradient(180deg, #10b981, #059669);
+}
+
+.humidity-item:hover::before {
+  width: 6px;
+}
+
+.humidity-item .sensor-icon {
+  color: #34d399;
+}
+
+.sensor-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sensor-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sensor-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(248, 250, 252, 0.6);
+}
+
+.sensor-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+}
+
+.sensor-arrow {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+  transition: all 0.3s ease;
+}
+
+.sensor-item:hover .sensor-arrow {
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateX(4px);
+}
+
+/* Sidebar Actions */
+.sidebar-actions {
+  margin-top: auto;
+  padding-top: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.toggle-button {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #0891b2, #0369a1);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(8, 145, 178, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.toggle-button:hover:not(:disabled) {
+  box-shadow: 0 8px 25px rgba(8, 145, 178, 0.4);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #0e7490, #155e75);
+}
+
+.toggle-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(8, 145, 178, 0.3);
+}
+
+.toggle-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-label {
+  font-size: 0.7rem;
+  color: rgba(148, 163, 184, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-value {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .sidebar-header {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .sidebar-sensors {
+    flex-direction: row;
+    flex: 1;
+    gap: 8px;
+  }
+
+  .sensor-item {
+    flex: 1;
+    padding: 12px;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .sensor-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sensor-arrow {
+    display: none;
+  }
+
+  .sidebar-actions {
+    width: 100%;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .toggle-button {
+    padding: 12px 16px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}
+
